@@ -40,7 +40,7 @@ namespace Obfuz.Emit
             _corLibTypes = module.CorLibTypes;
         }
 
-        public TypeSig ReduceBaseType(TypeSig type1, TypeSig type2)
+        public TypeSig ReduceBaseType(TypeSig type1, TypeSig type2, bool areStackReferences = false)
         {
             type1 = type1.RemovePinnedAndModifiers();
             type2 = type2.RemovePinnedAndModifiers();
@@ -52,6 +52,11 @@ namespace Obfuz.Emit
             if (IsReferenceTypeSig(type1) && IsReferenceTypeSig(type2))
             {
                 return ReduceReferenceBaseType(type1, type2);
+            }
+            // A boxed value has a reference stack category but keeps its value-type signature.
+            if (areStackReferences)
+            {
+                return _corLibTypes.Object;
             }
             return ReduceNonReferenceBaseType(type1, type2);
         }

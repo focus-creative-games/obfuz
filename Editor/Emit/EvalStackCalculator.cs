@@ -1058,7 +1058,9 @@ namespace Obfuz.Emit
                 {
                     return type1;
                 }
-                return new EvalDataTypeWithSig(type1.type, _typeReducer.ReduceBaseType(type1.typeSig, type2.typeSig));
+                TypeSig commonType = _typeReducer.ReduceBaseType(type1.typeSig, type2.typeSig,
+                    areStackReferences: type1.type == EvalDataType.Ref);
+                return new EvalDataTypeWithSig(type1.type, commonType);
             }
             case EvalDataType.ValueType:
             {
